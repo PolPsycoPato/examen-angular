@@ -1,0 +1,44 @@
+<nav class="bg-gray-800 text-white px-6 py-3 flex items-center">
+  <!-- LOGO + LINKS -->
+  <div class="flex items-center space-x-8">
+    <!-- LOGO ANGULAR -->
+    <a routerLink="/" class="flex items-center space-x-2 hover:text-yellow-400">
+      <!-- SVG LOGO -->
+      <svg width="30" height="30" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="#DD0031" points="125 0 0 45 19 194 125 250 231 194 250 45" />
+        <polygon fill="#C3002F" points="125 0 125 27 125 229 231 194 250 45" />
+        <path fill="#FFF" d="M125 47l-57 142h22l11-29h48l11 29h22L125 47zm17 93h-34l17-45 17 45z" />
+      </svg>
+
+      <!-- TEXTO -->
+      <span class="text-2xl font-semibold">ANGULAR</span>
+    </a>
+
+    <!-- LINKS -->
+    <ul class="flex space-x-6 items-center">
+      <li><a routerLink="/" routerLinkActive="text-yellow-400">Casa</a></li>
+      <li><a routerLink="/cubos" routerLinkActive="text-yellow-400">Cubos</a></li>
+
+      <!-- DROPDOWN SERIES -->
+      <li class="relative" (click)="isOpen = !isOpen">
+        <button class="flex items-center space-x-1 hover:text-yellow-400">
+          <span>Marcas 🔽</span>
+        </button>
+
+        <ul 
+          class="absolute bg-gray-700 mt-2 rounded-lg shadow-lg w-40 transition-all duration-150"
+          [class.hidden]="!isOpen"
+        >
+         @for (cubo of cubos(); track $index) {
+          <li>  <a 
+              routerLink="/marca/+{{cubo}}" 
+              class="block px-4 py-2 hover:bg-gray-600 rounded-lg"
+            >
+            {{cubo}}
+            </a></li>
+         }
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>

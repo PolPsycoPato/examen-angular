@@ -1,0 +1,25 @@
+<!-- Contenedor de cubos -->
+<div>
+  @for (cubo of cubos(); track $index) {
+    <div>
+    <!-- Tarjeta de la serie -->
+    <div>
+      <!-- Imagen con efecto -->
+      <div>
+        <img
+          [src]="cubo.imagen"
+          [alt]="cubo.nombre"
+        />
+        <div>
+          ⭐ {{ cubo.color }}
+        </div>
+      </div>
+
+      <!-- Contenido de la tarjeta -->
+      <div>
+        <h3>{{ cubo.precio }}</h3>
+      </div>
+    </div>
+  </div>
+  }
+</div>

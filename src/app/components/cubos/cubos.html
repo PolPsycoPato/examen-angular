@@ -1,0 +1,28 @@
+<h2 class="text-2xl font-bold text-gray-800 mb-4">
+  👤 Pagina de muestra de cubos
+</h2>
+
+<!-- CONTENEDOR EN CUADRÍCULA -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  
+  @for (cubo of cubos(); track $index) {
+  <div class="bg-white shadow-lg rounded-2xl p-6 border border-gray-200 text-center">
+    
+    <div class="space-y-3">
+      <img src="{{ cubo.imagen }}" alt="" class="mx-auto">
+      
+      <p class="text-lg">
+        <span class="font-semibold text-gray-700">Nombre: </span>
+        <span class="font-semibold text-gray-700">{{ cubo.nombre }}</span>
+      </p>
+
+      <p class="text-lg">
+        <span class="font-semibold text-gray-700">Precio: </span>
+        <span class="text-blue-600 underline">{{ cubo.precio }}</span>
+      </p>
+    </div>
+
+  </div>
+  }
+
+</div>
